@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - IMADUNION</title>
+    <script src="link.js"></script>
+    <link rel="stylesheet" href="styles/achievements.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+   <div id="navbar-placeholder" class="nav-container"></div>
+    <main>
+        <section class="achievements-hero">
+            <h1>Our Achievements</h1>
+            <p>Celebrating the milestones and successes of our talented students and faculty.</p>
+        </section>
+        <section class="achievements-gallery">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="academics">Academics</button>
+                <button class="filter-btn" data-category="sports">Sports</button>
+                <button class="filter-btn" data-category="arts">Arts & Culture</button>
+            </div>
+            <div class="achievements-grid" id="achievements-grid"></div>
+            <div class="load-more-container"><button class="load-more-btn">Load More</button></div>
+        </section>
+    </main>
+
+    <footer id="footer-placeholder" class="footer-container"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@11.0.0"></script>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const rightSide = document.querySelector('.rightside');
+        menuToggle.addEventListener('click', () => rightSide.classList.toggle('show'));
+
+        // === PASTE YOUR APPWRITE DETAILS HERE ===
+        const APPWRITE_PROJECT_ID = '68abf9ad00233c62a24d';
+        const APPWRITE_ENDPOINT = 'https://cloud.appwrite.io/v1';
+        const DATABASE_ID = '68abf9d7003aa548e321';
+        const COLLECTION_ID = '68abf9f5000b8f5e8eea';
+        const BUCKET_ID = '68abfaee00051ad95e9b';
+        // ======================================
+
+        const { Client, Databases, Storage, Query } = Appwrite;
+        const client = new Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
+        const databases = new Databases(client);
+        const storage = new Storage(client);
+
+        const achievementsGrid = document.getElementById('achievements-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        let allAchievements = [];
+
+        function displayAchievements(achievementsArray) {
+            achievementsGrid.innerHTML = '';
+            if (achievementsArray.length === 0) {
+                achievementsGrid.innerHTML = '<p style="text-align: center; color: #666;">No achievements found.</p>';
+                return;
+            }
+            achievementsArray.forEach(ach => {
+                const imageUrl = storage.getFilePreview(BUCKET_ID, ach.imageId);
+                const date = new Date(ach.date);
+                const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                const cardHTML = `
+                    <div class="achievement-card" data-category="${ach.category}">
+                        <img src="${imageUrl.href}" alt="${ach.title}" class="card-image">
+                        <div class="card-content">
+                            <p class="card-category">${ach.category}</p>
+                            <h3 class="card-title">${ach.title}</h3>
+                            <p class="card-date">${formattedDate}</p>
+                        </div>
+                    </div>
+                `;
+                achievementsGrid.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        async function fetchAchievements() {
+            achievementsGrid.innerHTML = '<p style="text-align: center; color: #666;">Loading achievements...</p>';
+            try {
+                const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [Query.orderDesc("$createdAt")]);
+                allAchievements = response.documents;
+                displayAchievements(allAchievements);
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                achievementsGrid.innerHTML = '<p style="text-align: center; color: red;">Error loading achievements. Check IDs and permissions.</p>';
+            }
+        }
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const category = button.getAttribute('data-category');
+                if (category === 'all') { displayAchievements(allAchievements); } 
+                else { const filtered = allAchievements.filter(ach => ach.category === category); displayAchievements(filtered); }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', fetchAchievements);
+    </script>
+</body>
+</html>

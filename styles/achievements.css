@@ -1,0 +1,40 @@
+/* All your previous CSS, including the crucial .card-image rule */
+:root { --primary-color: #0c5079; --secondary-color: #37a8df; --light-gray: #f4f6f9; --white: #ffffff; --text-light: rgb(192, 180, 180); --font-main: 'Poppins', sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background-color: var(--light-gray); color: #333; }
+.nav-container { width: 100%; display: flex; justify-content: center; padding: 15px; position: sticky; top: 0; z-index: 1000; background-color: var(--light-gray); }
+.navbar { width: 100%; max-width: 1328px; height: 70px; background-color: var(--primary-color); border-radius: 35px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 18px rgba(0,0,0,0.1); padding: 0 20px; position: relative; }
+.logo-container { width: 130px; } .logo-container img { width: 100%; height: auto; display: block; }
+.menu-toggle { display: block; font-size: 32px; color: var(--white); cursor: pointer; z-index: 1001; }
+.rightside { display: none; flex-direction: column; align-items: center; background: var(--primary-color); position: absolute; top: 78px; right: 0; width: 100%; box-shadow: 0 8px 16px rgba(0,0,0,0.1); padding: 20px 0; gap: 0; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+.rightside.show { display: flex; } .rightside a { text-decoration: none; color: var(--white); font-size: 18px; font-weight: 500; padding: 15px 0; width: 100%; text-align: center; transition: color 0.3s ease, background-color 0.3s ease; }
+.rightside a.active { color: var(--secondary-color); font-weight: 600; } .rightside a:hover { background-color: var(--secondary-color); color: var(--white); }
+.achievements-hero { padding: 80px 20px; text-align: center; background-color: var(--white); }
+.achievements-hero h1 { font-size: 36px; font-weight: 600; color: var(--primary-color); margin-bottom: 10px; }
+.achievements-hero p { font-size: 16px; color: #666; max-width: 700px; margin: 0 auto; }
+.achievements-gallery { padding: 60px 20px; } .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.filter-btn { background-color: var(--white); color: var(--primary-color); border: 1px solid #ddd; padding: 10px 25px; border-radius: 20px; font-family: var(--font-main); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; }
+.filter-btn:hover { background-color: #e9ecef; border-color: #ccc; } .filter-btn.active { background-color: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+.achievements-grid { display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+.achievement-card { background-color: var(--white); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; text-decoration: none; color: #333; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.achievement-card:hover { transform: translateY(-8px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.card-image { width: 100%; height: 240px; object-fit: cover; display: block; background-color: #eee; }
+.card-content { padding: 20px; }
+.card-category { font-size: 13px; font-weight: 500; color: var(--secondary-color); margin-bottom: 8px; text-transform: uppercase; }
+.card-title { font-size: 20px; font-weight: 600; color: var(--primary-color); margin-bottom: 8px; }
+.card-date { font-size: 14px; color: #888; }
+.load-more-container { text-align: center; margin-top: 50px; }
+.load-more-btn { background-color: var(--primary-color); color: var(--white); border: none; padding: 14px 40px; border-radius: 25px; font-family: var(--font-main); font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; }
+.load-more-btn:hover { background-color: var(--secondary-color); transform: translateY(-3px); }
+.footer-container { padding: 40px 20px; background: var(--primary-color); color: var(--white); }
+.footer-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px; max-width: 1200px; margin: 0 auto; }
+.footer-section { min-width: 100%; } .footer-logo { width: 150px; margin: 0 auto 20px; }
+.footer-title { font-size: 20px; margin-bottom: 15px; font-weight: bold; } .footer-text { font-size: 14px; line-height: 1.6; color: var(--text-light); }
+.footer-links, .footer-social { list-style: none; padding: 0; } .footer-links li, .footer-social li { margin: 10px 0; }
+.footer-links a, .footer-social a { text-decoration: none; color: var(--text-light); transition: color 0.3s ease; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
+.footer-links a:hover, .footer-social a:hover { color: var(--white); }
+.footer-social i { font-size: 20px; width: 20px; text-align: center; } .footer-social .fa-instagram { color: #E1306C; } .footer-social .fa-facebook { color: #1877F2; } .footer-social .fa-whatsapp { color: #25D366; }
+.footer-bottom { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; opacity: 0.8; }
+@media (min-width: 768px) { .navbar { height: 78px; border-radius: 43px; } .menu-toggle { display: none; } .rightside { display: flex; position: static; flex-direction: row; width: auto; background: none; box-shadow: none; padding: 0; gap: 20px; } .rightside a { padding: 0; width: auto; } .rightside a:hover { background: none; color: var(--secondary-color); } .achievements-hero { padding: 100px 40px; } .achievements-hero h1 { font-size: 42px; } .achievements-gallery { padding: 80px 40px; } .achievements-grid { grid-template-columns: repeat(2, 1fr); } .footer-container { padding: 60px 40px; } .footer-content { flex-direction: row; flex-wrap: wrap; align-items: flex-start; text-align: left; gap: 30px; } .footer-section { flex: 1; min-width: calc(50% - 20px); } .footer-logo { margin: 0 0 20px; } }
+@media (min-width: 1024px) { .rightside { gap: 32px; } .achievements-gallery { padding: 100px 80px; } .achievements-grid { grid-template-columns: repeat(3, 1fr); } .footer-section { min-width: 220px; } .footer-content { flex-wrap: nowrap; } }

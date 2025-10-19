@@ -1,0 +1,39 @@
+:root {
+    --primary-color: #0c5079;
+    --secondary-color: #37a8df;
+    --light-gray: #f4f6f9;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.upload-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+h1 { color: var(--primary-color); margin-bottom: 10px; }
+p { color: #666; margin-bottom: 30px; }
+.form-group { margin-bottom: 20px; }
+label { display: block; font-weight: 500; margin-bottom: 8px; }
+input, select {
+    width: 100%; padding: 12px; font-size: 15px;
+    border: 1px solid #ddd; border-radius: 8px;
+    outline: none; font-family: 'Poppins', sans-serif;
+}
+button {
+    background-color: var(--primary-color); color: white;
+    width: 100%; padding: 15px; border: none; border-radius: 8px;
+    font-size: 16px; font-weight: 500; cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover { background-color: var(--secondary-color); }
+#status-message { margin-top: 20px; text-align: center; font-weight: 500; }

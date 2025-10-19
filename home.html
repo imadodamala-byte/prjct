@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMADUNION</title>
+    <script src="link.js"></script>
+    <!-- Link to the single, combined responsive stylesheet -->
+    <link rel="stylesheet" href="styles/home-res.css"> 
+    
+    <!-- Add Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<!-- =======================
+     Navigation Bar 
+     ======================= -->
+<div id="navbar-placeholder" class="nav-container"></div>
+
+<!-- =======================
+     Page One / Hero Section 
+     ======================= -->
+<main>
+    <div class="page-one-container">
+        <div class="leftside-first-page">
+            <h3>Studying the Sayings, Shaping the Souls</h3>
+            <p>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt distinctio laboriosam minus praesentium, odio similique quos. Delectus atque, error repellendus, nisi porro praesentium rerum consequuntur, itaque odit quos accusamus neque.
+            </p>
+            <button>View Us</button>
+        </div>
+        <div class="rightside-first-page">
+           <div class="img-college-container">
+            <img src="PICTURES/college.png" alt="Picture of the college">
+           </div>
+        </div>
+    </div>
+
+    <!-- =======================
+         Page Two / "More than a Union"
+         ======================= -->
+    <section class="section">
+        <div class="section-content">
+          <h3>More than a Union</h3>
+          <p>
+            Rooted in prophetic legacy and scholarly excellence, our department nurtures minds and hearts through the authentic study of Hadith, empowering students to become torchbearers of divine wisdom.
+          </p>
+          <button>Explore Us</button>
+        </div>
+    </section>
+
+    <!-- =======================
+         Page Three / News & Events
+         ======================= -->
+   <div class="page-three-container">
+     <div class="news">
+        <!-- Grid Item 1 -->
+        <div class="div1">
+            <img src="PICTURES/5939110039 (1).png" alt="News event 1">
+            <div class="div1-hover">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta dolore facere illo inventore, ea corrupti.</p>
+            </div>
+        </div>
+        <!-- Grid Item 2 -->
+        <div class="div2">
+            <img src="PICTURES/salam sthad.jpg" alt="News event 2">
+            <div class="div1-hover">
+                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta dolore facere illo inventore, ea corrupti.</p>
+            </div>
+        </div>
+        <!-- Grid Item 3 -->
+        <div class="div3">
+            <img src="PICTURES/salam sthad.jpg" alt="News event 3">
+            <div class="div2-hover">
+                  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta dolore facere illo inventore.</p>
+            </div>
+        </div>
+        <!-- Grid Item 4 -->
+        <div class="div4">
+            <img src="PICTURES/salam sthad.jpg" alt="News event 4">
+            <div class="div2-hover">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta dolore facere illo inventore.</p>
+            </div>
+        </div>
+        <!-- Grid Item 5 -->
+        <div class="div5">
+            <img src="PICTURES/salam sthad.jpg" alt="News event 5">
+            <div class="div2-hover">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta dolore facere illo inventore.</p>
+            </div>
+        </div>
+    </div>
+   </div>
+</main>
+
+<!-- =======================
+     Footer
+     ======================= -->
+<footer id="footer-placeholder" class="footer-container"></footer>
+
+<!-- JavaScript for Mobile Menu -->
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const rightSide = document.querySelector('.rightside');
+
+    menuToggle.addEventListener('click', () => {
+        // Toggle the 'show' class on the navigation links container
+        rightSide.classList.toggle('show');
+    });
+</script>
+
+</body>
+</html>

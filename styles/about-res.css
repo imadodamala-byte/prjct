@@ -1,0 +1,154 @@
+/* =================================
+   About Us Page Styles
+   ================================= */
+
+/* --- Hero Section --- */
+.about-hero {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/arabesque.png");
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.about-hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* --- Team Section --- */
+.team-section-container {
+    padding: 60px 20px;
+    background-color: var(--light-gray);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 column on mobile (SM) */
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-member-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-image-container {
+    height: 280px;
+    background-color: #e9eef2;
+    overflow: hidden;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.card-content {
+    padding: 25px 15px;
+}
+
+.member-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 5px;
+}
+
+.member-title {
+    font-size: 15px;
+    color: #555;
+}
+
+/* --- Union In-charge Special Styles --- */
+/* This wrapper holds the two in-charge cards */
+.incharge-wrapper {
+    display: grid;
+    grid-template-columns: 1fr; /* They stack on mobile by default */
+    gap: 25px;
+}
+
+/* This is the special blue styling for an in-charge card */
+.incharge-card {
+    background-color: var(--primary-color);
+}
+.incharge-card .member-name {
+    color: var(--white);
+}
+.incharge-card .member-title {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+
+/* ==========================================================
+   Responsive Styles for Team Grid
+   ========================================================== */
+
+/* --- MD - Medium Screens (>= 600px, Tablets) --- */
+@media (min-width: 600px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for regular members */
+    }
+    
+    /* Make the wrapper span the full grid width */
+    .incharge-wrapper {
+        grid-column: 1 / -1; /* This makes the wrapper span all columns */
+        grid-template-columns: repeat(2, 1fr); /* The two cards inside are now side-by-side */
+    }
+}
+
+/* --- LG - Large Screens (>= 992px, Desktops) --- */
+@media (min-width: 992px) {
+    .about-hero { padding: 80px 40px; }
+    .about-hero h1 { font-size: 42px; }
+    .team-section-container { padding: 80px 40px; }
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for regular members */
+    }
+    /* The incharge-wrapper rules from MD still apply, spanning all 3 columns */
+}
+
+/* --- XL - Extra Large Screens (>= 1200px, Large Desktops) --- */
+@media (min-width: 1200px) {
+    .team-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columns for regular members */
+    }
+    /* The incharge-wrapper rules from MD still apply, spanning all 4 columns */
+}
